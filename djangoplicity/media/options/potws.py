@@ -47,6 +47,17 @@ from djangoplicity.media.serializers import PictureOfTheWeekSerializer, ICalPict
 #         return "Picture of the Week"
 #     return "Picture of the Month"
 
+class PotwYearQuery( YearQuery ):
+    def queryset( self, model, options, request, **kwargs ):
+        qs, query_data = super( PotwYearQuery, self ).queryset( model, options, request, **kwargs )
+        return qs.filter( category="POTW" ), query_data
+
+
+class PotmYearQuery( YearQuery ):
+    def queryset( self, model, options, request, **kwargs ):
+        qs, query_data = super( PotmYearQuery, self ).queryset( model, options, request, **kwargs )
+        return qs.filter( category="POTM" ), query_data
+
 class PictureOfTheWeekOptions( ArchiveOptions ):
     urlname_prefix = "potw"
 
@@ -63,7 +74,7 @@ class PictureOfTheWeekOptions( ArchiveOptions ):
         default = PotwAllPublicQuery( browsers=( 'normal', 'viewall', 'json', 'ical' ), verbose_name=ugettext_noop("Picture of the Week"), feed_name="default" )
         embargo = EmbargoQuery( browsers=( 'normal', 'viewall', 'json', 'ical' ), verbose_name=ugettext_noop("Picture of the Week (embargoed)"))
         staging = StagingQuery( browsers=( 'normal', 'viewall', 'json', 'ical' ), verbose_name=ugettext_noop("Picture of the Week (staging)" ) )
-        year = YearQuery( browsers=( 'normal', 'viewall', 'json', 'ical' ), verbose_name=ugettext_noop("Picture of the Week %d"), feed_name="default" )
+        year = PotwYearQuery( browsers=( 'normal', 'viewall', 'json', 'ical' ), verbose_name=ugettext_noop("Picture of the Week %d"), feed_name="default" )
 
     class Browsers( object ):
         normal = ListBrowser( paginate_by=20 )
@@ -105,7 +116,7 @@ class PictureOfTheMonthOptions( ArchiveOptions ):
         default = PotmAllPublicQuery( browsers=( 'normal', 'viewall', 'json', 'ical' ), verbose_name=ugettext_noop("Picture of the Month"), feed_name="default" )
         embargo = EmbargoQuery( browsers=( 'normal', 'viewall', 'json', 'ical' ), verbose_name=ugettext_noop("Picture of the Month (embargoed)"))
         staging = StagingQuery( browsers=( 'normal', 'viewall', 'json', 'ical' ), verbose_name=ugettext_noop("Picture of the Month (staging)" ) )
-        year = YearQuery( browsers=( 'normal', 'viewall', 'json', 'ical' ), verbose_name=ugettext_noop("Picture of the Month %d"), feed_name="default" )
+        year = PotmYearQuery( browsers=( 'normal', 'viewall', 'json', 'ical' ), verbose_name=ugettext_noop("Picture of the Month %d"), feed_name="default" )
 
     class Browsers( object ):
         normal = ListBrowser( paginate_by=20 )
